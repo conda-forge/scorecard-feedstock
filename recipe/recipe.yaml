@@ -16,11 +16,14 @@ source:
   - url: https://raw.githubusercontent.com/deitch/magic/2def47b612f6f806d1e136bbec1c34fdefacf04a/LICENSE
     sha256: 2423c6eb9948e617a61f7a2d1cb463c69d60e599fbae5931551631d2a8730838
     file_name: LICENSE-magic
+  - url: https://raw.githubusercontent.com/segmentio/asm/1cfacc81a878d4a07b13f51f2368cd86893d23fa/LICENSE
+    sha256: cca993712df289a5958bdef69031a5dac0f951ac15afeb313f9eeea55ed59443
+    file_name: LICENSE-segmentio-asm
 
 build:
   script:
     - cd src
-    - go-licenses save . --save_path ../library_licenses --ignore github.com/in-toto/attestation --ignore github.com/deitch/magic
+    - go-licenses save . --save_path ../library_licenses --ignore github.com/in-toto/attestation --ignore github.com/deitch/magic --ignore github.com/segmentio/asm
     - if: win
       then: go build -v -buildmode=pie -trimpath -modcacherw -o %LIBRARY_BIN%\scorecard.exe -ldflags="-s"
       else: go build -v -buildmode=pie -trimpath -modcacherw -o $PREFIX/bin/scorecard -ldflags="-s -w"
@@ -44,6 +47,7 @@ about:
     - library_licenses/
     - LICENSE-intoto
     - LICENSE-magic
+    - LICENSE-segmentio-asm
   repository: https://github.com/ossf/scorecard
   documentation: https://scorecard.dev
 

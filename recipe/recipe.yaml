@@ -52,5 +52,6 @@ about:
   documentation: https://scorecard.dev
 
 extra:
+  feedstock-name: scorecard
   recipe-maintainers:
     - xhochy

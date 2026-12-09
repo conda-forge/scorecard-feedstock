@@ -1,6 +1,6 @@
 context:
   name: scorecard
-  version: "5.6.0"
+  version: "5.7.0"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   - url: https://github.com/ossf/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: 7c34a91fa6df12993611aa0127e138acea73922eafeb54f3a4537f7743016269
+    sha256: 15b49191e0d09f9920efa86dd4fee616c2897609c650f7e5c3583237d88e5df7
     target_directory: src
   - url: https://raw.githubusercontent.com/in-toto/attestation/cf4dd91962480c5106007d3f8bfb2731e6eced4a/LICENSE
     sha256: b3a6ac899861c2c28a1abd5c7ea8733fefaed6938d730e099c42671386032aeb
@@ -16,11 +16,14 @@ source:
   - url: https://raw.githubusercontent.com/deitch/magic/2def47b612f6f806d1e136bbec1c34fdefacf04a/LICENSE
     sha256: 2423c6eb9948e617a61f7a2d1cb463c69d60e599fbae5931551631d2a8730838
     file_name: LICENSE-magic
+  - url: https://raw.githubusercontent.com/segmentio/asm/1cfacc81a878d4a07b13f51f2368cd86893d23fa/LICENSE
+    sha256: cca993712df289a5958bdef69031a5dac0f951ac15afeb313f9eeea55ed59443
+    file_name: LICENSE-segmentio-asm
 
 build:
   script:
     - cd src
-    - go-licenses save . --save_path ../library_licenses --ignore github.com/in-toto/attestation --ignore github.com/deitch/magic
+    - go-licenses save . --save_path ../library_licenses --ignore github.com/in-toto/attestation --ignore github.com/deitch/magic --ignore github.com/segmentio/asm
     - if: win
       then: go build -v -buildmode=pie -trimpath -modcacherw -o %LIBRARY_BIN%\scorecard.exe -ldflags="-s"
       else: go build -v -buildmode=pie -trimpath -modcacherw -o $PREFIX/bin/scorecard -ldflags="-s -w"
@@ -44,9 +47,11 @@ about:
     - library_licenses/
     - LICENSE-intoto
     - LICENSE-magic
+    - LICENSE-segmentio-asm
   repository: https://github.com/ossf/scorecard
   documentation: https://scorecard.dev
 
 extra:
+  feedstock-name: scorecard
   recipe-maintainers:
     - xhochy
